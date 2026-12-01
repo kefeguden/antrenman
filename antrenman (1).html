@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antrenman g&#252;nl&#252;&#287;&#252;</title>
+<style>
+:root{--bg:#EDF0F5;--card:#fff;--ink:#13203A;--mut:#5B6A85;--line:#D5DBE6;--inp:#F3F5F9;--ok:#1F8A52;--a:#E8702A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1729;--card:#17233D;--ink:#EAF0FB;--mut:#93A3C0;--line:#2A3A5C;--inp:#0E1729;--ok:#4CC58A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1729;--card:#17233D;--ink:#EAF0FB;--mut:#93A3C0;--line:#2A3A5C;--inp:#0E1729;--ok:#4CC58A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 14px 48px}
+h1{font:700 30px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:4px 0 12px;letter-spacing:.2px}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;padding:9px;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:8px;font:600 15px Barlow,sans-serif}
+.seg button.on{color:var(--ink);border-color:var(--ink)}
+.wk{display:flex;align-items:center;justify-content:space-between;color:var(--mut);margin-bottom:8px;font-weight:500}
+.wk button{background:none;border:0;color:var(--ink);font-size:26px;padding:2px 12px;line-height:1}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}
+.tab{background:var(--card);border:1px solid var(--line);border-bottom:4px solid var(--c);border-radius:8px;padding:8px 0 7px;color:var(--mut);font:600 14px Barlow,sans-serif;text-align:center}
+.tab i{display:block;width:8px;height:8px;border-radius:50%;margin:5px auto 0;border:1.5px solid var(--mut)}
+.tab i.y{background:var(--ok);border-color:var(--ok)}
+.tab.on{color:var(--ink);border-color:var(--ink);border-bottom-color:var(--c);background:var(--card)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.head h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0}
+.head h2 span{color:var(--a)}
+.head small,.note{color:var(--mut);font-size:14px}
+.note{background:var(--card);border-left:4px solid var(--a);padding:10px 12px;border-radius:6px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a);border-radius:10px;padding:12px 12px 10px;margin-bottom:12px}
+.card.fin{border-left-color:var(--ok)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.top b{font:700 21px/1.15 "Barlow Condensed",Barlow,sans-serif}
+.top span{font:600 18px "Barlow Condensed",sans-serif;color:var(--a);white-space:nowrap}
+.hint{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.hint em{font-style:normal;color:var(--ink);font-weight:600}
+.row{display:grid;grid-template-columns:44px 1fr 16px 1fr 22px;align-items:center;gap:6px;margin-bottom:6px}
+.row label{color:var(--mut);font-size:14px}
+.row input{width:100%;height:46px;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:8px;text-align:center;font:600 24px "Barlow Condensed",sans-serif;-moz-appearance:textfield;appearance:textfield}
+.row input::-webkit-inner-spin-button,.row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.row input:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.row input::placeholder{color:var(--mut);opacity:.55}
+.row .x{text-align:center;color:var(--mut)}
+.row .ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.row.done .ck{background:var(--ok);border-color:var(--ok)}
+.fill{margin-top:4px;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:8px;font:500 14px Barlow,sans-serif}
+.cardio{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-weight:600}
+.cardio input{width:24px;height:24px;accent-color:var(--ok)}
+#st{text-align:center;color:var(--mut);font-size:13px;margin-top:14px;min-height:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:12px}
+summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;font:700 20px "Barlow Condensed",Barlow,sans-serif}
+summary span{color:var(--mut);font:500 15px Barlow,sans-serif}
+details svg{width:100%;height:64px;margin:10px 0 4px;display:block}
+details p{margin:3px 0;color:var(--mut);font-size:14px}
+.stp{display:flex;align-items:center;gap:8px}
+.stp button{width:34px;height:34px;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:8px;font:600 20px/1 Barlow,sans-serif;padding:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.fill{min-height:36px}
+.fill.del{color:#C8404A;border-color:#C8404A66}
+.fill:disabled{opacity:.35}
+.addbtn{display:block;width:100%;min-height:48px;margin:4px 0 12px;background:none;border:2px dashed var(--line);color:var(--ink);border-radius:10px;font:600 16px Barlow,sans-serif}
+.form{margin-bottom:12px}
+.fl{display:block;color:var(--mut);font-size:14px;margin:8px 0 0}
+.fl input[type=text],.fl input[type=number]{display:block;width:100%;height:44px;margin-top:4px;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:8px;padding:0 10px;font:500 18px Barlow,sans-serif}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chk{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:14px;color:var(--mut)}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.err{color:#C8404A;font-size:14px;min-height:18px;margin:6px 0 2px}
+details p.hr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acts .mv{margin-left:auto;display:flex;gap:6px}
+.mv .fill{min-width:40px;margin-top:0}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.swb{width:36px;height:36px;border-radius:50%;border:3px solid transparent;background:var(--s);padding:0}
+.swb.on{border-color:var(--ink)}
+.back{background:none;border:0;color:var(--mut);font:500 15px Barlow,sans-serif;padding:6px 0;min-height:36px}
+.hh{color:var(--mut);font-weight:500;margin:0 0 10px}
+.pc{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
+.po{flex:1;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:64px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a);border-radius:10px;padding:12px 14px;color:var(--ink);font:500 15px Barlow,sans-serif}
+.po b{font:700 22px/1.15 "Barlow Condensed",Barlow,sans-serif}
+.po span{color:var(--mut);font-size:14px}
+.pc .xb{min-width:56px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{position:relative}.chip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.chip span{display:block;min-width:48px;padding:10px 6px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--inp);color:var(--mut);font:600 14px Barlow,sans-serif}
+.chip input:checked+span{background:var(--a);border-color:var(--a);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--ink)}
+.chip input:disabled+span{opacity:.45}
+.cp{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
+.srt{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 8px 6px 4px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;transition:transform .15s}
+.srt.drag{transition:none;position:relative;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.srt b{flex:1;min-width:0;font:600 17px Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn{color:var(--mut);font-size:14px;white-space:nowrap}
+.gr{width:40px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.ab{min-width:40px;min-height:40px;background:var(--inp);border:1px solid var(--line);color:var(--ink);border-radius:8px;font:600 18px Barlow,sans-serif;padding:0}
+.ab:disabled{opacity:.3}
+.card[data-ex] .top b{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.card.lift{box-shadow:0 10px 28px rgba(0,0,0,.28);transform:scale(1.02);position:relative;z-index:5}
+.rn{display:flex;gap:8px;margin:8px 0 2px}
+.rn input{flex:1;min-width:0;height:42px;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:8px;padding:0 10px;font:500 18px Barlow,sans-serif}
+.xb{min-width:36px;min-height:32px;background:none;border:1px solid var(--line);color:#C8404A;border-radius:8px;font:600 15px Barlow,sans-serif}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D=[null,
+{n:'Pazartesi',t:'Push',c:'#E8702A',e:[['Bench Press',2,6,10],['Incline Press',2,8,10],['Cable Fly',2,10,15,1],['Shoulder Press',2,8,10],['Lateral Raise',4,12,20,1],['Tricep Pushdown',3,10,15,1],['Overhead Extension',2,10,15,1]]},
+{n:'Sal\u0131',t:'Pull',c:'#2A9FD8',e:[['Pull Up',3,6,10,0,1],['Barbell Row',2,6,10],['Cable Reverse Fly',2,12,15,1],['Preacher Curl',2,8,12,1],['Incline Curl',3,8,12,1],['Cable Crunch',3,10,15,1]]},
+{n:'\u00c7ar\u015famba',t:'Legs',c:'#8A4FBF',e:[['Machine Leg Press',3,8,12],['RDL',3,6,10],['Bulgarian Split Squat',2,8,12],['Back Extension',2,10,15,0,1],['Calf Raise',3,10,15,1]]},
+{n:'Per\u015fembe',t:'Push / Omuz',c:'#C8404A',e:[['Shoulder Press',2,8,10],['Lateral Raise',4,12,20,1],['Rear Delt Fly',2,12,15,1],['Incline Press',2,8,10],['Fly',2,10,15,1],['Dumbbell Shrug',3,10,15],['Overhead Extension',3,10,15,1],['Tricep Pushdown',2,10,15,1],['Hammer Curl',3,10,15,1]]},
+{n:'Cuma',t:'Pull + Legs',c:'#2E9E63',e:[['Lat Pulldown',3,8,12],['Y\u00fcksek Dirsek DB Row',3,8,12],['Straight-Arm Pulldown',2,12,15,1],['Machine Leg Press',2,8,12],['RDL',2,8,10],['Calf Raise',2,10,15,1],['Preacher Curl',3,8,12,1],['Incline Curl',3,8,12,1],['Cable Crunch',3,10,15,1]]},
+{n:'Cumartesi',t:'Dinlenme',c:'#5B6A85',e:[]},
+{n:'Pazar',t:'Dinlenme',c:'#5B6A85',e:[]}
+];
+const AY=['Oca','\u015eub','Mar','Nis','May','Haz','Tem','A\u011fu','Eyl','Eki','Kas','Ara'],GUN=['Pzt','Sal','\u00c7ar','Per','Cum','Cmt','Paz'];
+function gg(x){const g=x.g[view.pid||'ppl']=x.g[view.pid||'ppl']||{};g.d=g.d||{};g.a=g.a||{};g.o=g.o||{};g.h=Array.isArray(g.h)?g.h:[];g.r=g.r||{};return g}
+function norm(p){const g=p.g||{};
+  if(!g.ppl&&(p.d||p.a||p.o||p.h||p.r))g.ppl={d:p.d||{},a:p.a||{},o:p.o||{},h:Array.isArray(p.h)?p.h:[],r:p.r||{}};
+  const x={s:p.s||{},c:p.c||{},g,p:Array.isArray(p.p)?p.p:[],nm:p.nm||{}};
+  ['d','a','o','h','r'].forEach(f=>Object.defineProperty(x,f,{get(){return gg(x)[f]},set(v){gg(x)[f]=v}}));
+  return x}
+let S=norm({}),ref=null,tm;
+try{const l=localStorage.getItem('antr-log');if(l)S=norm(JSON.parse(l))}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function exs(di){const P=base(di),o=S.o,hd=S.h,out=[];
+  P.e.forEach(x=>{const k=key(x[0]);if(hd.includes(di+'_'+k))return;out.push({nm:S.nm[k]||x[0],k,n:o[di+'_'+k]||x[1],mn:x[2],mx:x[3],iso:x[4],bw:x[5]})});
+  (S.a[di]||[]).forEach(x=>{if(hd.includes(di+'_'+x.k))return;out.push({...x,nm:S.nm[x.k]||x.nm,n:o[di+'_'+x.k]||x.n})});
+  const r=S.r[di];if(r&&r.length)out.sort((a,b)=>{const x=r.indexOf(a.k),y=r.indexOf(b.k);return(x<0?1e3:x)-(y<0?1e3:y)});
+  return out}
+function isPpl(){return !view.pid||view.pid==='ppl'}
+function base(di){return isPpl()?D[di+1]:{n:D[di+1].n,t:'Dinlenme',c:'#5B6A85',e:[]}}
+function pname(){if(isPpl())return 'Push / Pull / Legs';const q=S.p.find(x=>x.id===view.pid);return q?q.name:'Split'}
+function pSub(id){const g=S.g[id]||{},ks=new Set(Object.keys(g.d||{}));Object.keys(g.a||{}).forEach(k=>{if((g.a[k]||[]).length)ks.add(k)});return ks.size?ks.size+' g\u00fcn tan\u0131ml\u0131':'Bo\u015f \u00b7 g\u00fcn ve hareket ekle'}
+function openP(id){view.pid=id;view.tab='today';view.mon=mon(now);view.day=wd;view.cf=null;view.adding=false;view.editing=false;view.padd=false;view.sort=false;view.cp=null;render();window.scrollTo(0,0)}
+function home(){
+  let h='<h1>Antrenman g\u00fcnl\u00fc\u011f\u00fc</h1><p class="hh">Splitlerim</p>';
+  [{id:'ppl',name:'Push / Pull / Legs',sub:'Haz\u0131r program \u00b7 Pzt\u2013Cum'}].concat(S.p.map(q=>({id:q.id,name:q.name,sub:pSub(q.id),cu:1}))).forEach(q=>{
+    h+=`<div class="pc"><button class="po" data-act="open" data-v="${q.id}"><b>${esc(q.name)}</b><span>${esc(q.sub)}</span></button>`+(q.cu?`<button class="xb" data-act="delp" data-v="${q.id}" aria-label="${esc(q.name)} splitini sil">${view.cf==='p:'+q.id?'Emin misin? Sil':'Sil'}</button>`:'')+'</div>'});
+  h+=view.padd?`<div class="card form"><div class="top"><b>Yeni split</b></div><label class="fl">Split ad\u0131<input id="pn-n" type="text" maxlength="30" autocomplete="off" placeholder="\u00d6rn. Upper / Lower"></label><div id="pn-e" class="err" role="alert"></div><div class="acts"><button class="fill" style="border-color:var(--ok);color:var(--ok)" data-act="pok">Olu\u015ftur</button><button class="fill" data-act="pno">Vazge\u00e7</button></div></div>`:'<button class="addbtn" data-act="pnew">+ Yeni split ekle</button>';
+  return h}
+const PAL=['#E8702A','#2A9FD8','#8A4FBF','#C8404A','#2E9E63','#D4A017','#5B6A85'];
+function pd(di){const b=base(di),o=S.d[di]||{};return{n:b.n,t:o.t||b.t,c:o.c||b.c}}
+function cntTxt(L,date){return L.length?nDone(L,date)+'/'+L.length+' egzersiz tamam':''}
+function spBar(){const di=view.day,P=pd(di);
+  if(!view.editing)return `<div class="acts" style="margin:-4px 0 12px"><button class="fill" data-act="spedit">${S.d[di]||(isPpl()&&di<5)?'G\u00fcn\u00fc d\u00fczenle':'G\u00fcn\u00fc ayarla'}</button>${exs(di).length>1?`<button class="fill" data-act="sort">${view.sort?'Bitti':'\u2195 S\u0131rala'}</button>`:''}</div>`;
+  return `<div class="card form"><div class="top"><b>G\u00fcn</b></div><label class="fl">G\u00fcn ad\u0131<input id="sp-n" type="text" maxlength="24" autocomplete="off" placeholder="\u00d6rn. Push, \u00dcst v\u00fccut" value="${esc(view.spn||'')}"></label><div class="fl">Renk</div><div class="sw" role="radiogroup" aria-label="Renk">${PAL.map(c=>`<button type="button" class="swb ${c===view.spc?'on':''}" style="--s:${c}" data-act="pickc" data-v="${c}" role="radio" aria-checked="${c===view.spc}" aria-label="Renk ${c}"></button>`).join('')}</div><div id="sp-e" class="err" role="alert"></div><div class="acts"><button class="fill" style="border-color:var(--ok);color:var(--ok)" data-act="spok">Kaydet</button><button class="fill" data-act="spno">Vazge\u00e7</button>${S.d[di]?'<button class="fill del" data-act="spreset">Varsay\u0131lana d\u00f6n</button>':''}</div></div>`}
+function chips(cls,on,off){return '<div class="chips" role="group">'+GUN.map((g,i)=>`<label class="chip"><input type="checkbox" class="${cls}" value="${i}" ${on.includes(i)?'checked':''} ${off.includes(i)?'disabled':''}><span>${g}${off.includes(i)?' \u2713':''}</span></label>`).join('')+'</div>'}
+function cpBox(k){const off=[0,1,2,3,4,5,6].filter(i=>i===view.day||exs(i).some(q=>q.k===k));
+  return `<div class="cp"><div class="fl">Hangi g\u00fcnlere kopyalans\u0131n? (\u2713 = zaten var)</div>${chips('cc',[],off)}<div class="acts"><button class="fill" style="border-color:var(--ok);color:var(--ok)" data-act="cpok" data-v="${k}">Kopyala</button><button class="fill" data-act="cpall">Hepsini se\u00e7</button><button class="fill" data-act="cpno">Kapat</button></div><div id="cp-e" class="err" role="alert"></div></div>`}
+function copyEx(k,days){const x=exs(view.day).find(q=>q.k===k);if(!x)return;
+  days.forEach(d=>{const hk=d+'_'+k;S.h=S.h.filter(y=>y!==hk);S.o[hk]=x.n;
+    if(base(d).e.some(e=>key(e[0])===k)||(S.a[d]||[]).some(q=>q.k===k))return;
+    (S.a[d]=S.a[d]||[]).push({k,nm:x.nm,n:x.n,mn:x.mn,mx:x.mx,iso:x.iso||0,bw:x.bw||0})})}
+function sortList(L){return '<p class="hint" style="margin:0 0 10px">Tutama\u011f\u0131ndan (\u283f) s\u00fcr\u00fckle ya da ok d\u00fc\u011fmelerini kullan.</p><div class="sl">'+L.map((x,i)=>{const N=esc(x.nm);return `<div class="srt" data-ex="${x.k}"><span class="gr" aria-hidden="true">\u283f</span><b>${N}</b><span class="sn">${x.n} \u00d7 ${x.mn}-${x.mx}</span><button class="ab" data-act="mv" data-v="${x.k}" data-d="-1" aria-label="${N} yukar\u0131 ta\u015f\u0131" ${i?'':'disabled'}>\u2191</button><button class="ab" data-act="mv" data-v="${x.k}" data-d="1" aria-label="${N} a\u015fa\u011f\u0131 ta\u015f\u0131" ${i<L.length-1?'':'disabled'}>\u2193</button></div>`}).join('')+'</div><button class="addbtn" style="border-style:solid" data-act="sort">Bitti</button>'}
+function hasRec(date,k){const a=(S.s[date]||{})[k];return !!a&&a.some(v=>String(v).replace('|','')!=='')}
+function cd(date,x){return sets(date,x.k).slice(0,x.n).filter(s=>s[1]!=null).length}
+const $=q=>document.querySelector(q);
+const key=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mon=d=>add(d,-((d.getDay()+6)%7));
+const fd=s=>(+s.slice(8))+' '+AY[+s.slice(5,7)-1];
+const now=new Date(),wd=(now.getDay()+6)%7;
+const view={tab:'today',mon:mon(now),day:wd,rest:false};
+
+function sets(date,k){return((S.s[date]||{})[k]||[]).map(v=>{const p=String(v).split('|');return[p[0]===''||p[0]===undefined?null:+p[0],p[1]===''||p[1]===undefined?null:+p[1]]})}
+function last(k,date){const ds_=Object.keys(S.s).filter(d=>d<date).sort().reverse();for(const d of ds_){const f=sets(d,k).filter(x=>x[1]!=null);if(f.length)return{d,f:f.map(x=>[x[0]||0,x[1]])}}return null}
+function hint(l,mn,mx,n,bw){
+  if(!l)return`\u0130lk kez: ${bw?'v\u00fccut a\u011f\u0131rl\u0131\u011f\u0131yla ba\u015fla, ek kg bo\u015f kalabilir':'failure\u2019a 1-3 tekrar kala biten bir a\u011f\u0131rl\u0131k bul'}.`;
+  const w=Math.max(...l.f.map(x=>x[0]));
+  if(l.f.length>=n&&l.f.every(x=>x[1]>=mx))return`<em>T\u00fcm setlerde ${mx} tekrar oldu.</em> ${bw&&!w?'Ek a\u011f\u0131rl\u0131k ekle':'A\u011f\u0131rl\u0131\u011f\u0131 art\u0131r'} (${w+2.5} kg dene).`;
+  if(l.f.some(x=>x[1]<mn))return`Ayn\u0131 a\u011f\u0131rl\u0131kla en az <em>${mn} tekrar</em> hedefle.`;
+  return`Ayn\u0131 a\u011f\u0131rl\u0131kla tekrar\u0131 art\u0131r, hedef <em>${mx}</em>.`}
+function put(date,k,i,kg,rp){const day=S.s[date]=S.s[date]||{};const a=day[k]=day[k]||[];while(a.length<=i)a.push('|');a[i]=kg+'|'+rp;save()}
+function st(t){const e=$('#st');if(e)e.textContent=t}
+function save(){clearTimeout(tm);st('');tm=setTimeout(()=>{try{localStorage.setItem('antr-log',JSON.stringify(S))}catch(e){}
+  if(ref)ref.set(S).then(()=>st('Kaydedildi')).catch(()=>st('Buluta yaz\u0131lamad\u0131, cihazda sakland\u0131'));else st('Bu cihazda kaydedildi')},500)}
+function logged(date){const d=S.s[date];return !!d&&Object.keys(d).some(k=>d[k].some(v=>String(v).split('|')[1]))||!!S.c[date]}
+function nDone(L,date){return L.filter(x=>cd(date,x)>=x.n).length}
+
+function render(keep){
+  const y=window.scrollY,root=document.documentElement,P=pd(view.day);
+  root.style.setProperty('--a',P.c);
+  if(!view.pid){$('#app').innerHTML=home()+'<div id="st"></div>';if(keep)window.scrollTo(0,y);return}
+  let h=`<button class="back" data-act="home">\u2039 Splitler</button><h1>${esc(pname())}</h1><div class="seg"><button data-act="view" data-v="today" class="${view.tab==='today'?'on':''}">Bug\u00fcn</button><button data-act="view" data-v="prog" class="${view.tab==='prog'?'on':''}">\u0130lerleme</button></div>`;
+  h+=view.tab==='today'?today(P):prog();
+  h+='<div id="st"></div>';
+  $('#app').innerHTML=h;
+  if(keep)window.scrollTo(0,y);
+}
+function today(P){
+  const m=view.mon,dd=add(m,view.day),date=ds(dd),f=add(m,6),L=exs(view.day);
+  let h=`<div class="wk"><button data-act="wk" data-v="-1" aria-label="\u00d6nceki hafta">\u2039</button><span>${m.getDate()} ${AY[m.getMonth()]} \u2013 ${f.getDate()} ${AY[f.getMonth()]}</span><button data-act="wk" data-v="1" aria-label="Sonraki hafta">\u203a</button></div><div class="tabs">`;
+  for(let i=0;i<7;i++){const q=pd(i);h+=`<button class="tab ${i===view.day?'on':''}" style="--c:${q.c}" data-act="tab" data-v="${i}">${GUN[i]}<i class="${logged(ds(add(m,i)))?'y':''}"></i></button>`}
+  h+='</div>';
+  if(!L.length&&!S.d[view.day])h+='<p class="note">Bu g\u00fcn \u015fimdilik dinlenme g\u00fcn\u00fc. G\u00fcn\u00fc ayarlay\u0131p hareket ekleyebilirsin.</p>';
+  h+=`<div class="head"><h2>${P.n} <span>${P.t}</span></h2><small id="cnt">${cntTxt(L,date)}</small></div>`;
+  h+=spBar();
+  if(view.sort&&L.length>1){h+=sortList(L);return h}
+  L.forEach((x,xi)=>{
+    const {nm,n,mn,mx,iso,bw,k}=x,l=last(k,date),cur=sets(date,k),N=esc(nm);
+    h+=`<div class="card ${cd(date,x)>=n?'fin':''}" data-ex="${k}"><div class="top"><b>${N}</b><div class="stp"><button data-act="sets" data-v="${k}" data-d="-1" aria-label="${N} set say\u0131s\u0131n\u0131 azalt">\u2212</button><span>${n} \u00d7 ${mn}-${mx}</span><button data-act="sets" data-v="${k}" data-d="1" aria-label="${N} set say\u0131s\u0131n\u0131 art\u0131r">+</button></div></div>`;
+    if(view.ren===k)h+=`<div class="rn"><input id="rn-i" type="text" maxlength="40" autocomplete="off" aria-label="Yeni hareket ad\u0131" value="${N}"><button class="fill" style="border-color:var(--ok);color:var(--ok);margin:0" data-act="rnok" data-v="${k}">Kaydet</button><button class="fill" style="margin:0" data-act="rnno">Vazge\u00e7</button></div><div id="rn-e" class="err" role="alert"></div>`;
+    h+=`<div class="hint">${l?`Ge\u00e7en (${fd(l.d)}): ${l.f.map(s=>(s[0]||'0')+' \u00d7 '+s[1]).join(', ')}<br>`:''}${hint(l,mn,mx,n,bw)}<br>${iso?'Son set failure\u2019a yak\u0131n.':'Failure\u2019a 1-3 tekrar kala b\u0131rak.'}</div>`;
+    for(let i=0;i<n;i++){const c=cur[i]||[null,null],ph=l?l.f[Math.min(i,l.f.length-1)]:[null,null];
+      h+=`<div class="row ${c[1]!=null?'done':''}" data-date="${date}" data-k="${k}" data-i="${i}"><label>Set ${i+1}</label><input type="number" inputmode="decimal" step="0.5" min="0" data-f="kg" aria-label="${N} set ${i+1} ${bw?'ek kg':'kg'}" placeholder="${ph[0]!=null?ph[0]:(bw?'ek kg':'kg')}" value="${c[0]!=null?c[0]:''}"><span class="x">\u00d7</span><input type="number" inputmode="numeric" min="0" data-f="rep" aria-label="${N} set ${i+1} tekrar" placeholder="${ph[1]!=null?ph[1]:'tekrar'}" value="${c[1]!=null?c[1]:''}"><span class="ck"></span></div>`}
+    h+=`<div class="acts"><button class="fill" data-act="ren" data-v="${k}">Ad\u0131 de\u011fi\u015ftir</button><button class="fill" data-act="cp" data-v="${k}" aria-label="${N} ba\u015fka g\u00fcnlere kopyala">Kopyala</button>`;
+    if(l)h+=`<button class="fill" data-act="fill" data-v="${k}" data-n="${n}">Ge\u00e7en seti y\u00fckle</button>`;
+    h+=`<button class="fill del" data-act="delrec" data-v="${k}" ${hasRec(date,k)?'':'disabled'}>${view.cf==='rec:'+k?'Emin misin? Sil':'Kayd\u0131 sil'}</button>`;
+    h+=`<button class="fill del" data-act="rmex" data-v="${k}">${view.cf==='rm:'+k?'Emin misin? Kald\u0131r':'Kald\u0131r'}</button></div>${view.cp===k?cpBox(k):''}</div>`});
+  const nh=S.h.filter(x=>x.startsWith(view.day+'_')).length;
+  if(nh)h+=`<button class="fill" style="margin-bottom:12px" data-act="restore">Kald\u0131r\u0131lan hareketleri geri getir (${nh})</button>`;
+  if(view.adding)h+=`<div class="card form"><div class="top"><b>Yeni hareket</b></div><label class="fl">Hareket ad\u0131<input id="nx-n" type="text" maxlength="40" autocomplete="off"></label><div class="fg"><label class="fl">Set<input id="nx-s" type="number" inputmode="numeric" min="1" max="10" value="3"></label><label class="fl">Min tekrar<input id="nx-a" type="number" inputmode="numeric" min="1" value="8"></label><label class="fl">Max tekrar<input id="nx-b" type="number" inputmode="numeric" min="1" value="12"></label></div><label class="chk"><input type="checkbox" id="nx-w"> V\u00fccut a\u011f\u0131rl\u0131\u011f\u0131 hareketi (ek kg bo\u015f kalabilir)</label><div class="fl">Hangi g\u00fcnlere eklensin?</div>${chips('ac',[view.day],[])}<div id="nx-e" class="err" role="alert"></div><div class="acts"><button class="fill" style="border-color:var(--ok);color:var(--ok)" data-act="addok">Ekle</button><button class="fill" data-act="addno">Vazge\u00e7</button></div></div>`;
+  else h+='<button class="addbtn" data-act="addnew">+ Hareket ekle</button>';
+  h+=`<label class="cardio"><input type="checkbox" data-act="cardio" ${S.c[date]?'checked':''}> Kardiyo 20 dk yapt\u0131m</label>`;
+  return h}
+function prog(){
+  const seen={};(isPpl()?D:[]).forEach(p=>p&&p.e.forEach(x=>seen[key(x[0])]=S.nm[key(x[0])]||x[0]));Object.values(S.a).forEach(ar=>ar.forEach(x=>seen[x.k]=S.nm[x.k]||x.nm));
+  const dates=Object.keys(S.s).sort();let out='';
+  Object.keys(seen).forEach(k=>{
+    const rows=[];dates.forEach(d=>{const f=sets(d,k).filter(x=>x[1]!=null).map(x=>[x[0]||0,x[1]]);if(f.length)rows.push([d,f])});
+    if(!rows.length)return;
+    const bw=rows.every(r=>r[1].every(x=>!x[0])),vs=rows.map(r=>bw?Math.max(...r[1].map(x=>x[1])):Math.max(...r[1].map(x=>x[0])));
+    const mn=Math.min(...vs),mx=Math.max(...vs),W=300,H=60,pt=vs.map((v,i)=>[vs.length>1?6+i*(W-12)/(vs.length-1):W/2,mx===mn?H/2:H-6-(v-mn)/(mx-mn)*(H-12)]);
+    const u=bw?'tekrar':'kg',dl=vs[vs.length-1]-vs[0];
+    out+=`<details ${view.open===k?'open':''}><summary>${esc(seen[k])}<span>${vs[vs.length-1]} ${u}${vs.length>1?` (${dl>=0?'+':''}${dl})`:''}</span></summary><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(seen[k])} geli\u015fim grafi\u011fi"><polyline points="${pt.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--a)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${pt.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--a)"/>`).join('')}</svg>`;
+    rows.slice(-6).reverse().forEach(r=>out+=`<p class="hr"><span>${fd(r[0])}: ${r[1].map(x=>(x[0]||0)+' \u00d7 '+x[1]).join(', ')}</span><button class="xb" data-act="delhist" data-v="${k}" data-d="${r[0]}" aria-label="${fd(r[0])} kayd\u0131n\u0131 sil">${view.cf==='h:'+k+r[0]?'Sil?':'\u00d7'}</button></p>`);
+    out+='</details>'});
+  return out||'<p class="note">Hen\u00fcz kay\u0131t yok. Bug\u00fcn sekmesinde ilk setini gir.</p>'}
+
+const app=$('#app');
+app.addEventListener('input',e=>{const t=e.target;if(t.dataset.f===undefined)return;const r=t.closest('.row'),ins=r.querySelectorAll('input');
+  put(r.dataset.date,r.dataset.k,+r.dataset.i,ins[0].value,ins[1].value);r.classList.toggle('done',ins[1].value!=='');cnt()});
+function cnt(){const date=ds(add(view.mon,view.day)),L=exs(view.day);
+  const e=$('#cnt');if(e)e.textContent=cntTxt(L,date);
+  document.querySelectorAll('.card[data-ex]').forEach(c=>{const x=L.find(q=>q.k===c.dataset.ex);if(!x)return;c.classList.toggle('fin',cd(date,x)>=x.n);const d=c.querySelector('[data-act="delrec"]');if(d)d.disabled=!hasRec(date,x.k)});
+  const dots=document.querySelectorAll('.tab i');if(dots[view.day])dots[view.day].className=logged(date)?'y':''}
+app.addEventListener('change',e=>{if(e.target.dataset.act==='cardio'){S.c[ds(add(view.mon,view.day))]=e.target.checked;save();cnt()}});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.type==='checkbox'||b.disabled)return;const a=b.dataset.act,v=b.dataset.v,di=view.day,date=ds(add(view.mon,di));
+  const delRec=(d,k)=>{const o=S.s[d];if(o){delete o[k];if(!Object.keys(o).length)delete S.s[d]}};
+  if(a==='view'){view.tab=v;view.cf=null;render()}
+  else if(a==='tab'){view.day=+v;view.rest=false;view.cf=null;view.adding=false;view.editing=false;view.cp=null;render()}
+  else if(a==='wk'){view.mon=add(view.mon,7*+v);view.rest=false;view.cf=null;render()}
+  else if(a==='fill'){const l=last(v,date);if(!l)return;
+    b.closest('.card').querySelectorAll('.row').forEach((r,i)=>{const s=l.f[Math.min(i,l.f.length-1)],ins=r.querySelectorAll('input');ins[0].value=s[0]||'';ins[1].value=s[1];ins[1].dispatchEvent(new Event('input',{bubbles:true}))})}
+  else if(a==='sets'){const x=exs(di).find(q=>q.k===v);if(!x)return;S.o[di+'_'+v]=Math.max(1,Math.min(10,x.n+ +b.dataset.d));view.cf=null;save();render(true)}
+  else if(a==='delrec'){if(view.cf!=='rec:'+v){view.cf='rec:'+v;render(true);return}delRec(date,v);view.cf=null;save();render(true)}
+  else if(a==='rmex'){if(view.cf!=='rm:'+v){view.cf='rm:'+v;render(true);return}S.h.push(di+'_'+v);view.cf=null;save();render(true)}
+  else if(a==='restore'){S.h=S.h.filter(x=>!x.startsWith(di+'_'));save();render(true)}
+  else if(a==='addnew'){view.adding=true;view.cf=null;render(true);setTimeout(()=>{const i=$('#nx-n');if(i)i.focus()},0)}
+  else if(a==='addno'){view.adding=false;render(true)}
+  else if(a==='addok'){const nm=$('#nx-n').value.trim(),n=+$('#nx-s').value,mn=+$('#nx-a').value,mx=+$('#nx-b').value,bw=$('#nx-w').checked?1:0,er=$('#nx-e'),days=[...app.querySelectorAll('.ac:checked')].map(x=>+x.value);
+    const dup=days.find(d=>exs(d).some(x=>x.nm.toLowerCase()===nm.toLowerCase()));
+    const bad=!nm?'Hareket ad\u0131n\u0131 yaz.':(!Number.isInteger(n)||n<1||n>10)?'Set say\u0131s\u0131 1-10 aras\u0131 olmal\u0131.':(!Number.isInteger(mn)||!Number.isInteger(mx)||mn<1||mx<mn)?'Tekrar aral\u0131\u011f\u0131n\u0131 kontrol et (min \u2264 max).':!days.length?'En az bir g\u00fcn se\u00e7.':dup!==undefined?'Bu hareket '+GUN[dup]+' g\u00fcn\u00fcnde zaten var.':'';
+    if(bad){er.textContent=bad;return}
+    const k='x'+Date.now().toString(36);days.forEach(d=>(S.a[d]=S.a[d]||[]).push({k,nm,n,mn,mx,iso:0,bw}));view.adding=false;save();render(true)}
+  else if(a==='open'){openP(v)}
+  else if(a==='home'){view.pid=null;view.sort=false;view.cp=null;view.cf=null;view.padd=false;render();window.scrollTo(0,0)}
+  else if(a==='pnew'){view.padd=true;view.cf=null;render(true);setTimeout(()=>{const i=$('#pn-n');if(i)i.focus()},0)}
+  else if(a==='pno'){view.padd=false;render(true)}
+  else if(a==='pok'){const nm=$('#pn-n').value.trim(),er=$('#pn-e');
+    if(!nm){er.textContent='Split ad\u0131n\u0131 yaz.';return}
+    if(['push / pull / legs',...S.p.map(q=>q.name.toLowerCase())].includes(nm.toLowerCase())){er.textContent='Bu isimde bir split zaten var.';return}
+    const id='p'+Date.now().toString(36);S.p.push({id,name:nm});S.g[id]={d:{},a:{},o:{},h:[],r:{}};save();openP(id)}
+  else if(a==='delp'){if(view.cf!=='p:'+v){view.cf='p:'+v;render(true);return}S.p=S.p.filter(q=>q.id!==v);delete S.g[v];view.cf=null;save();render(true)}
+  else if(a==='ren'){view.ren=v;view.cf=null;render(true);setTimeout(()=>{const i=$('#rn-i');if(i){i.focus();i.select()}},0)}
+  else if(a==='rnno'){view.ren=null;render(true)}
+  else if(a==='rnok'){const nm=$('#rn-i').value.trim(),er=$('#rn-e');if(!nm){er.textContent='Hareket ad\u0131n\u0131 yaz.';return}
+    if(exs(di).some(x=>x.k!==v&&x.nm.toLowerCase()===nm.toLowerCase())){er.textContent='Bu isimde ba\u015fka bir hareket var.';return}
+    S.nm[v]=nm;view.ren=null;save();render(true)}
+  else if(a==='sort'){view.sort=!view.sort;view.cf=null;view.adding=false;render(true)}
+  else if(a==='cp'){view.cp=view.cp===v?null:v;view.cf=null;render(true)}
+  else if(a==='cpno'){view.cp=null;render(true)}
+  else if(a==='cpall'){const bx=[...b.closest('.cp').querySelectorAll('.cc:not(:disabled)')],all=bx.every(x=>x.checked);bx.forEach(x=>x.checked=!all)}
+  else if(a==='cpok'){const days=[...app.querySelectorAll('.cc:checked')].map(x=>+x.value);if(!days.length){$('#cp-e').textContent='En az bir g\u00fcn se\u00e7.';return}copyEx(v,days);save();render(true)}
+  else if(a==='mv'){const ks=exs(di).map(x=>x.k),i=ks.indexOf(v),j=i+ +b.dataset.d;if(i<0||j<0||j>=ks.length)return;[ks[i],ks[j]]=[ks[j],ks[i]];S.r[di]=ks;view.cf=null;save();render(true);
+    const c=document.querySelector('.srt[data-ex="'+v+'"]');if(c){const t=c.querySelector('[data-act="mv"][data-d="'+b.dataset.d+'"]:not(:disabled)')||c.querySelector('[data-act="mv"]:not(:disabled)');if(t)t.focus();c.scrollIntoView({block:'nearest'})}}
+  else if(a==='spedit'){const P=pd(di);view.editing=true;view.spn=(S.d[di]||(isPpl()&&di<5))?P.t:'';view.spc=P.c;render(true);setTimeout(()=>{const i=$('#sp-n');if(i)i.focus()},0)}
+  else if(a==='pickc'){const i=$('#sp-n');if(i)view.spn=i.value;view.spc=v;render(true)}
+  else if(a==='spno'){view.editing=false;render(true)}
+  else if(a==='spreset'){delete S.d[di];view.editing=false;save();render(true)}
+  else if(a==='spok'){const t=$('#sp-n').value.trim();if(!t){$('#sp-e').textContent='G\u00fcn ad\u0131n\u0131 yaz.';return}S.d[di]={t,c:view.spc};view.editing=false;save();render(true)}
+  else if(a==='delhist'){const d=b.dataset.d,id='h:'+v+d;view.open=v;if(view.cf!==id){view.cf=id;render(true);return}delRec(d,v);view.cf=null;save();render(true)}});
+let sd=null;
+function sdPos(){const q=sd,dy=(q.cy-q.y0)+(window.scrollY-q.s0),n=q.rows.length,t=Math.max(0,Math.min(n-1,Math.round(q.i+dy/q.H)));
+  q.row.style.transform='translateY('+dy+'px)';q.t=t;
+  q.rows.forEach((r,j)=>{if(r===q.row)return;r.style.transform=(q.i<j&&j<=t)?'translateY('+(-q.H)+'px)':(t<=j&&j<q.i)?'translateY('+q.H+'px)':''})}
+function sdLoop(){if(!sd)return;const y=sd.cy,h=window.innerHeight;if(y<90)window.scrollBy(0,-12);else if(y>h-90)window.scrollBy(0,12);sdPos();sd.raf=requestAnimationFrame(sdLoop)}
+function sdEnd(ok){if(!sd)return;const q=sd;sd=null;cancelAnimationFrame(q.raf);
+  if(ok&&q.t!==q.i){const ks=q.rows.map(r=>r.dataset.ex),m=ks.splice(q.i,1)[0];ks.splice(q.t,0,m);const di=view.day;S.r[di]=ks.concat((S.r[di]||[]).filter(k=>!ks.includes(k)));save()}
+  render(true)}
+app.addEventListener('pointerdown',e=>{const g=e.target.closest('.gr');if(!g||sd||(e.pointerType==='mouse'&&e.button!==0))return;
+  const rows=[...app.querySelectorAll('.srt')];if(rows.length<2)return;const row=g.closest('.srt');
+  sd={rows,row,i:rows.indexOf(row),t:rows.indexOf(row),H:rows[1].offsetTop-rows[0].offsetTop,id:e.pointerId,y0:e.clientY,s0:window.scrollY,cy:e.clientY};
+  row.classList.add('drag');try{g.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();sdLoop()});
+document.addEventListener('pointermove',e=>{if(sd&&e.pointerId===sd.id)sd.cy=e.clientY});
+document.addEventListener('pointerup',e=>{if(sd&&e.pointerId===sd.id)sdEnd(true)});
+document.addEventListener('pointercancel',e=>{if(sd&&e.pointerId===sd.id)sdEnd(false)});
+app.addEventListener('contextmenu',e=>{if(e.target.closest('.gr'))e.preventDefault()});
+render();
+(async()=>{try{if(typeof claude==='undefined')return;const u=await claude.use('user'),db=await claude.use('db');if(!u||!db)return;const id=await u.id();if(!id)return;
+  ref=db.doc('data/users/'+id+'/log');const sn=await ref.get();
+  if(sn.exists){const d=sn.data();S=norm(d);render()}else save()}catch(e){}})();
+</script>
+</body>
+</html>
